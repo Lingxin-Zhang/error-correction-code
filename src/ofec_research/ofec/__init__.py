@@ -1,22 +1,31 @@
 from .encoder import (
     CoverageReport,
     ComponentRef,
+    OIFClauseMappingReport,
+    OIFCoord,
     OFECConfig,
     OFECEncodedBlock,
     OFECEncoder,
     OFECMapping,
+    render_bit_mapping,
+    render_component_coverage,
     render_mapping_summary,
+    validate_oif_clause_mapping_and_output_order,
     validate_double_coverage,
 )
 
 __all__ = [
     "ComponentRef",
+    "OIFCoord",
     "CoverageReport",
+    "OIFClauseMappingReport",
     "OFECConfig",
     "OFECEncodedBlock",
     "OFECEncoder",
     "OFECMapping",
+    "render_bit_mapping",
+    "render_component_coverage",
     "render_mapping_summary",
+    "validate_oif_clause_mapping_and_output_order",
     "validate_double_coverage",
 ]
-

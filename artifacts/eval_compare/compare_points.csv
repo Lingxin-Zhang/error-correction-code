@@ -1,0 +1,4 @@
+task,decoder_type,iter_num,snr_db,esn0_db,seed,timestamp,backend_requested,backend_active,cnn_enabled,total_bits,pre_errors,post_errors_ibdd,post_errors_ibdd_cnn,pre_fec_ber,post_fec_ber_ibdd,post_fec_ber_ibdd_cnn,gain_abs,frame_count,frame_errors_ibdd,frame_errors_ibdd_cnn,frame_error_rate_ibdd,frame_error_rate_ibdd_cnn
+eval_compare_ibdd_vs_ibdd_cnn,ibdd_hd_only,5,6.0,0.9485002168009391,42,2026-02-26T14:28:42.737292+00:00,real_ebch,real_ebch,False,8192,1184,844,844,0.14453125,0.10302734375,0.10302734375,0.0,4,4,4,1.0,1.0
+eval_compare_ibdd_vs_ibdd_cnn,ibdd_hd_only,5,8.0,2.948500216800939,42,2026-02-26T14:28:42.737292+00:00,real_ebch,real_ebch,False,8192,811,367,367,0.0989990234375,0.0447998046875,0.0447998046875,0.0,4,4,4,1.0,1.0
+eval_compare_ibdd_vs_ibdd_cnn,ibdd_hd_only,5,10.0,4.948500216800939,42,2026-02-26T14:28:42.737292+00:00,real_ebch,real_ebch,False,8192,541,55,55,0.0660400390625,0.0067138671875,0.0067138671875,0.0,4,2,2,0.5,0.5

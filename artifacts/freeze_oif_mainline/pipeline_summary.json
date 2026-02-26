@@ -1,0 +1,34 @@
+{
+  "task": "freeze_oif_mainline_bundle",
+  "timestamp": "2026-02-26T14:28:47.525613+00:00",
+  "config_path": "D:\\PKU\\error_correction_cnn\\configs\\freeze_oif_mainline.yaml",
+  "quick": true,
+  "backend_requested": "real_ebch",
+  "backend_active": "real_ebch",
+  "alignment_report": "artifacts\\freeze_oif_mainline\\alignment_report.json",
+  "artifacts": {
+    "no_spr": {
+      "curve_points_csv": "artifacts\\freeze_oif_mainline\\eval_no_spr\\curve_points.csv",
+      "run_summary_json": "artifacts\\freeze_oif_mainline\\eval_no_spr\\run_summary.json"
+    },
+    "compare_off": {
+      "compare_points_csv": "artifacts\\freeze_oif_mainline\\eval_compare_off\\compare_points.csv",
+      "compare_summary_json": "artifacts\\freeze_oif_mainline\\eval_compare_off\\compare_summary.json"
+    },
+    "compare_on": {
+      "compare_points_csv": "artifacts\\freeze_oif_mainline\\eval_compare_on\\compare_points.csv",
+      "compare_summary_json": "artifacts\\freeze_oif_mainline\\eval_compare_on\\compare_summary.json"
+    },
+    "compare_policy": {
+      "policy_points_csv": "artifacts\\freeze_oif_mainline\\eval_compare_policy\\policy_points.csv",
+      "policy_summary_json": "artifacts\\freeze_oif_mainline\\eval_compare_policy\\policy_summary.json"
+    },
+    "report": {
+      "summary_table_csv": "artifacts\\freeze_oif_mainline\\report\\summary_table.csv",
+      "report_summary_json": "artifacts\\freeze_oif_mainline\\report\\report_summary.json",
+      "ber_vs_snr_png": "artifacts\\freeze_oif_mainline\\report\\ber_vs_snr.png",
+      "ber_vs_esn0_png": "artifacts\\freeze_oif_mainline\\report\\ber_vs_esn0.png",
+      "gain_vs_threshold_png": "artifacts\\freeze_oif_mainline\\report\\gain_vs_threshold.png"
+    }
+  }
+}

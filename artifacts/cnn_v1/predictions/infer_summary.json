@@ -1,0 +1,20 @@
+{
+  "task": "cnn_v1_infer",
+  "timestamp": "2026-02-25T07:11:33.489189+00:00",
+  "checkpoint": "artifacts\\cnn_v1\\best.pt",
+  "threshold": 0.5,
+  "total_samples": 4,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "saved_files": [
+    "artifacts\\cnn_v1\\predictions\\pred_12629db97b1535c9.npz",
+    "artifacts\\cnn_v1\\predictions\\pred_24796cff01eea18d.npz",
+    "artifacts\\cnn_v1\\predictions\\pred_32508d68c7e85321.npz",
+    "artifacts\\cnn_v1\\predictions\\pred_ff0f2d07c12009e0.npz"
+  ],
+  "checkpoint_meta": {
+    "epoch": 2,
+    "best_val_f1": 0.0
+  }
+}

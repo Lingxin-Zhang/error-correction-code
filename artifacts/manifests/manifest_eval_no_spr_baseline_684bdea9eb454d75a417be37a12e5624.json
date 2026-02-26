@@ -1,0 +1,47 @@
+{
+  "run_id": "684bdea9eb454d75a417be37a12e5624",
+  "task": "eval_no_spr_baseline",
+  "timestamp": "2026-02-26T11:08:27.328916+00:00",
+  "project_name": "ofec-research",
+  "config_ref": "D:\\PKU\\error_correction_cnn\\configs\\default.yaml",
+  "config_snapshot": {
+    "eval_no_spr": {
+      "task": "eval_no_spr_baseline",
+      "decoder_type": "ibdd_hd_only",
+      "iter_num": 5,
+      "snr_db_list": [
+        6.0,
+        8.0,
+        10.0
+      ],
+      "frames_per_snr": 4,
+      "min_frames_per_snr": 4,
+      "max_frames_per_snr": 4,
+      "stop_by_error_count": null,
+      "seed": 42,
+      "bits_per_symbol": 4,
+      "code_rate": 0.8,
+      "device": "cpu",
+      "dtype": "uint8",
+      "artifacts_dir": "artifacts/eval_no_spr"
+    }
+  },
+  "runtime_meta": {
+    "seed": 42,
+    "decoder_type": "ibdd_hd_only",
+    "iter_num": 5,
+    "device": "cpu",
+    "dtype": "uint8",
+    "component_backend_requested": "real_ebch",
+    "component_backend_active": "real_ebch"
+  },
+  "checkpoint_path": null,
+  "artifact_inputs": [],
+  "artifact_outputs": [
+    "D:\\PKU\\error_correction_cnn\\artifacts\\eval_no_spr\\curve_points.csv",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\eval_no_spr\\run_summary.json",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\alignment\\alignment_report.json"
+  ],
+  "dependency_runs": [],
+  "git_commit": "46457010b21b60dcc2c2f47e2aae232b027232aa"
+}

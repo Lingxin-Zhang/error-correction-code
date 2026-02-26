@@ -1,0 +1,24 @@
+{
+  "task": "report_aggregation",
+  "timestamp": "2026-02-26T13:17:40.231233+00:00",
+  "rows_loaded_by_source": {
+    "no_spr": 3,
+    "compare": 3,
+    "compare_policy": 6
+  },
+  "summary_rows_count": 30,
+  "snr_coverage": [
+    6.0,
+    8.0,
+    10.0
+  ],
+  "threshold_coverage": [
+    0.5,
+    0.7
+  ],
+  "source_paths": {
+    "no_spr_csv": "artifacts\\eval_no_spr\\curve_points.csv",
+    "compare_csv": "artifacts\\eval_compare\\compare_points.csv",
+    "compare_policy_csv": "artifacts\\eval_compare_policy\\policy_points.csv"
+  }
+}

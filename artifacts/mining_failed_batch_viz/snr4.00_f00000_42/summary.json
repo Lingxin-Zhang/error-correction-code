@@ -1,0 +1,14 @@
+{
+  "sample_id": "snr4.00_f00000_42",
+  "source_npz": "artifacts\\mining_failed_batch\\sample_snr4.00_f00000_42.npz",
+  "shape": [
+    16,
+    128
+  ],
+  "pre_error_bits": 376,
+  "post_error_bits": 303,
+  "corrected_bits": 84,
+  "unresolved_bits": 1717,
+  "decoded_success": false,
+  "timestamp": "2026-02-26T14:29:37.164875+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-02-26T14:28:47.971993+00:00",
+  "prefix": "ibdd_case",
+  "shape": [
+    16,
+    128
+  ],
+  "pre_error_bits": 6,
+  "post_error_bits": 0,
+  "corrected_bits": 6,
+  "unresolved_bits": 0,
+  "failure_flag_bits": 0,
+  "decoded_success": true,
+  "executed_iters": 2,
+  "stopped_early": true,
+  "stop_reason": "no_correction_in_iteration"
+}

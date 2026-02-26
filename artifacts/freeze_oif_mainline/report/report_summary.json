@@ -1,0 +1,22 @@
+{
+  "task": "report_aggregation",
+  "timestamp": "2026-02-26T14:28:47.489513+00:00",
+  "rows_loaded_by_source": {
+    "no_spr": 2,
+    "compare": 2,
+    "compare_policy": 2
+  },
+  "summary_rows_count": 16,
+  "snr_coverage": [
+    6.0,
+    8.0
+  ],
+  "threshold_coverage": [
+    0.5
+  ],
+  "source_paths": {
+    "no_spr_csv": "artifacts\\freeze_oif_mainline\\eval_no_spr\\curve_points.csv",
+    "compare_csv": "artifacts\\freeze_oif_mainline\\eval_compare_on\\compare_points.csv",
+    "compare_policy_csv": "artifacts\\freeze_oif_mainline\\eval_compare_policy\\policy_points.csv"
+  }
+}

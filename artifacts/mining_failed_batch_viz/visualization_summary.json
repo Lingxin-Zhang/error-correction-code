@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-02-26T14:29:37.209337+00:00",
+  "input_dir": "artifacts\\mining_failed_batch",
+  "output_dir": "artifacts\\mining_failed_batch_viz",
+  "total_samples": 4,
+  "index_csv_path": "artifacts\\mining_failed_batch_viz\\visualization_index.csv"
+}

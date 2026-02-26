@@ -1,0 +1,76 @@
+{
+  "run_id": "91c74e01fa8a4384be0f79d958616c6e",
+  "task": "report_aggregation",
+  "timestamp": "2026-02-26T13:17:40.300569+00:00",
+  "project_name": "ofec-research",
+  "config_ref": "D:\\PKU\\error_correction_cnn\\configs\\default.yaml",
+  "config_snapshot": {
+    "report": {
+      "task": "report_aggregation",
+      "no_spr_csv": "artifacts/eval_no_spr/curve_points.csv",
+      "compare_csv": "artifacts/eval_compare/compare_points.csv",
+      "compare_policy_csv": "artifacts/eval_compare_policy/policy_points.csv",
+      "output_dir": "artifacts/report",
+      "ber_metric_mode": "post_fec_ber",
+      "target_snr_for_gain_plot": 8.0
+    }
+  },
+  "runtime_meta": {
+    "seed": 42,
+    "decoder_type": "ibdd_hd_only",
+    "iter_num": 5,
+    "device": "cpu",
+    "dtype": "uint8"
+  },
+  "checkpoint_path": null,
+  "artifact_inputs": [
+    "D:\\PKU\\error_correction_cnn\\artifacts\\eval_no_spr\\curve_points.csv",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\eval_compare\\compare_points.csv",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\eval_compare_policy\\policy_points.csv"
+  ],
+  "artifact_outputs": [
+    "D:\\PKU\\error_correction_cnn\\artifacts\\report\\summary_table.csv",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\report\\report_summary.json",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\report\\ber_vs_snr.png",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\report\\ber_vs_esn0.png",
+    "D:\\PKU\\error_correction_cnn\\artifacts\\report\\gain_vs_threshold.png"
+  ],
+  "dependency_runs": [
+    "0908187544db4de980fdfb943ad0f65b",
+    "1488c4346fe946c597b7fe6ac899dc54",
+    "1c3db2bb82a249a5bd25ec5a54621a19",
+    "1c6402ef7dce4fd78f320cfd94ebc9df",
+    "1e49b957f62d4b3da42026b99de5b5af",
+    "1f2f65b31f94404b883f522accfd374c",
+    "21c5b0e3998d42bf92198760e22446f2",
+    "33a390e3c25143cb8d701da3803aca77",
+    "344b88d3bc0c4f8b9276477c982ee080",
+    "35d69a3ec5174321a8d30cae2b96844d",
+    "4044b0cb0ae84b18b719523e23f9639f",
+    "49079094d70b4254b35513d4b1aef8e2",
+    "684bdea9eb454d75a417be37a12e5624",
+    "6bdfd094810e4b3fac7affef669247f9",
+    "7187522efd7b4d95b944eb9dd813d052",
+    "76899afe5b21461e8dd715f2ca7da2d9",
+    "79c70744fdd943208f6137ffbc7f0685",
+    "8096e88084fd437db899952b83a525fa",
+    "92be644b74f14a07bc6e974685175b61",
+    "941a51ee7779493aa043fb5013f3e817",
+    "a4e148f19d5a45d99795d2040927af6b",
+    "a543f358db554dddbc5366512c1346e5",
+    "a9c8f29d2cf0430eb690887c81373ecd",
+    "c33cb504d8d04bff836d268f83759e8b",
+    "c8b840e8ca79410383dcd4266383ec28",
+    "cc5c4f671978433793c7de95bf07898a",
+    "cdcff1d03b144077a263db196a7c5ced",
+    "d5e15c6924344724a7c41fe146acc49e",
+    "d679c89d0bc24e2f86c5803b0b3c12de",
+    "e76e6987975b4f408e3af61a3cff94ab",
+    "f3e35b2ae2a2466e8d7f6bbdbb20727d",
+    "f725405b9c0748cfa0f67262e26fa6b3",
+    "f737ec84923d4d09b3bad1354f7ad25f",
+    "f9d3151ea60c45f4b4e120d2e8e11f04",
+    "fb0386e35db74cf2a5efbac90e0d196e"
+  ],
+  "git_commit": "46457010b21b60dcc2c2f47e2aae232b027232aa"
+}

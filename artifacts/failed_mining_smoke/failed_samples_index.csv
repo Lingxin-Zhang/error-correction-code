@@ -1,0 +1,2 @@
+sample_id,snr_db,esn0_db,frame_idx,pre_error_bits,post_error_bits,executed_iters,stopped_early,stop_reason,npz_path
+snr4.00_f00000_42,4.0,-1.051499783199061,0,376,303,5,False,,artifacts\failed_mining_smoke\sample_snr4.00_f00000_42.npz
