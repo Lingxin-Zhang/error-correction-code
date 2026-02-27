@@ -16,6 +16,7 @@ from ofec_research.ofec import OFECConfig
 
 def main() -> int:
     config_path = Path("configs/default.yaml")
+    # 统一从配置读取所有参数，避免脚本内硬编码。
     app = load_app_config(config_path)
     eval_cfg = EvalConfig(
         task=app.eval_no_spr.task,
@@ -53,6 +54,7 @@ def main() -> int:
         )
     )
     build_meta = get_component_code_build_meta(component_code)
+    # 主链路：OFEC encode -> 16QAM -> AWGN -> hard demod -> HD-only iBDD
     out = run_no_spr_sweep(
         eval_config=eval_cfg,
         ofec_config=ofec_cfg,
@@ -79,6 +81,7 @@ def main() -> int:
     )
     alignment_path = None
     if app.alignment.enabled:
+        # 可选：执行标准对齐 gate，输出 alignment report。
         alignment_report = run_alignment_gates(
             component_code=component_code,
             ofec_config=ofec_cfg,
@@ -99,6 +102,7 @@ def main() -> int:
                 f"report path: {alignment_path}"
             )
     if app.manifest.enabled:
+        # 可选：为本次运行写 manifest，便于后续结果追溯。
         manifest_cfg = ManifestConfig(
             enabled=app.manifest.enabled,
             output_dir=app.manifest.output_dir,

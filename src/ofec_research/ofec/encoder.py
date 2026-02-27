@@ -139,6 +139,7 @@ def _build_mapping(B: int, N: int) -> OFECMapping:
     for r in range(B):
         for c in range(N):
             bit_id = r * N + c
+            # 每个 bit 同时映射到一个行码字位置和一个列码字位置（双重保护）。
             row_ref = ComponentRef(axis="row", component_id=r, bit_pos=c)
             col_ref = ComponentRef(axis="col", component_id=c, bit_pos=r)
             bit_to_components[bit_id] = (row_ref, col_ref)
@@ -177,6 +178,7 @@ def validate_oif_clause_mapping_and_output_order(
         )
         bad_indices.append(-1)
 
+    # gate-1：bit_id <-> OIF{R,C,r,c} 互逆一致性检查
     for bit_id in range(total_bits):
         coord = mapping.bit_to_oif_coord.get(bit_id)
         refs = mapping.bit_to_components.get(bit_id)
@@ -211,6 +213,7 @@ def validate_oif_clause_mapping_and_output_order(
                 f"bit_id={bit_id}: col ref mismatch col_ref={col_ref} coord={coord}"
             )
 
+    # gate-2：flattened 输出顺序与 component ref 的索引转换一致性检查
     max_check = min(int(encoded_block.flattened_bits.size), total_stream_bits)
     for flat_idx in range(max_check):
         try:
@@ -258,6 +261,7 @@ def validate_double_coverage(mapping: OFECMapping) -> CoverageReport:
     details: list[str] = []
     coverage_count: dict[int, int] = {bit_id: 0 for bit_id in range(total_bits)}
 
+    # 检查每个 bit 至少有且仅有两个保护引用。
     for bit_id in range(total_bits):
         refs = mapping.bit_to_components.get(bit_id)
         if refs is None or len(refs) != 2:
@@ -271,6 +275,7 @@ def validate_double_coverage(mapping: OFECMapping) -> CoverageReport:
                 f"bit_id={bit_id}: duplicate protection ref {a.axis}:{a.component_id}"
             )
 
+    # 统计每个 bit 被 component_to_bits 覆盖次数，目标必须为 2。
     for bit_ids in mapping.component_to_bits.values():
         for bit_id in bit_ids:
             coverage_count[bit_id] = coverage_count.get(bit_id, 0) + 1
@@ -420,11 +425,13 @@ class OFECEncoder:
         # TODO(research-simplification): this phase-1 encoder maps information bits
         # to the leading component-code systematic positions with zero padding.
         # This is intentionally simplified for topology and indexing validation.
+        # 行方向编码：把第 r 行信息比特放入组件码字前 N 位。
         for r in range(self.config.B):
             row_info = np.zeros(self.component_code.k, dtype=np.uint8)
             row_info[: self.config.N] = bits[r, :]
             row_codewords[r, :] = self.component_code.encode(row_info)
 
+        # 列方向编码：把第 c 列信息比特放入组件码字前 B 位。
         for c in range(self.config.N):
             col_info = np.zeros(self.component_code.k, dtype=np.uint8)
             col_info[: self.config.B] = bits[:, c]
@@ -432,6 +439,7 @@ class OFECEncoder:
 
         # TODO(standard-gap): align exact OFEC weaving/interleaving and parity
         # placement to OIF/OpenROADM mapping semantics ({R,C,r,c} detail level).
+        # 输出顺序固定为：先所有 row codewords，再所有 col codewords。
         flattened = np.concatenate([row_codewords.reshape(-1), col_codewords.reshape(-1)])
 
         return OFECEncodedBlock(

@@ -9,6 +9,8 @@ from numpy.typing import NDArray
 from ofec_research.component_code import BDDStatus, ComponentCode
 from ofec_research.ofec import OFECEncodedBlock
 
+# HD-only iBDD 研究版主循环：
+# 每轮依次执行 row pass 和 col pass，并统计 BDD 三状态。
 
 @dataclass(frozen=True)
 class IBDDConfig:
@@ -63,6 +65,7 @@ class IBDDRunner:
         _ = np.random.default_rng(config.seed)
 
         if initial_hard_bits is None:
+            # 未显式传入信道硬判决时，默认从编码端信息平面开始（调试用途）。
             hard = np.asarray(encoded_block.info_bits_matrix, dtype=np.uint8).copy()
         else:
             hard = np.asarray(initial_hard_bits, dtype=np.uint8).copy()
@@ -85,11 +88,13 @@ class IBDDRunner:
         stop_reason: str | None = None
 
         for iter_idx in range(config.iter_num):
+            # 保存本轮输入，用于后续 bit 变化统计。
             iter_input = hard.copy()
             row_stats = self._zero_status_counts()
             col_stats = self._zero_status_counts()
             corrected_in_iter = 0
 
+            # row pass：逐行组件码译码并回写。
             for r in range(self.B):
                 cw = encoded_block.row_codewords[r].copy()
                 cw[: self.N] = hard[r, :]
@@ -100,9 +105,11 @@ class IBDDRunner:
                 if status == BDDStatus.CORRECTED:
                     corrected_in_iter += 1
                 elif status == BDDStatus.DECODE_FAILURE:
+                    # 研究版 failure_map 为粗粒度：行失败则整行置 1。
                     failure_map[r, :] = 1
                 hard[r, :] = decoded[: self.N]
 
+            # col pass：逐列组件码译码并回写。
             for c in range(self.N):
                 cw = encoded_block.col_codewords[c].copy()
                 cw[: self.B] = hard[:, c]
@@ -113,9 +120,11 @@ class IBDDRunner:
                 if status == BDDStatus.CORRECTED:
                     corrected_in_iter += 1
                 elif status == BDDStatus.DECODE_FAILURE:
+                    # 研究版 failure_map 为粗粒度：列失败则整列置 1。
                     failure_map[:, c] = 1
                 hard[:, c] = decoded[: self.B]
 
+            # 记录本轮 bit 翻转摘要，供后续 mining/stall 分析使用。
             diff = iter_input ^ hard
             changed_bits = int(np.sum(diff))
             one_to_zero = int(np.sum((iter_input == 1) & (hard == 0)))
@@ -136,10 +145,12 @@ class IBDDRunner:
             )
 
             if config.early_stop_no_correction and corrected_in_iter == 0:
+                # 早停：整轮没有 corrected，则提前结束。
                 stopped_early = True
                 stop_reason = "no_correction_in_iteration"
                 break
 
+        # 汇总 row/col 两方向的状态计数。
         total_overall = {
             k: total_row[k] + total_col[k] for k in self._zero_status_counts().keys()
         }

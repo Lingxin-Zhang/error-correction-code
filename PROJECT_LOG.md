@@ -945,3 +945,29 @@ Verification:
   - editable install metadata under `src/ofec_research.egg-info/`
   - local editor file `.vscode/settings.json`
 - Goal: keep repository history focused on source/config/docs/tests only; generated outputs remain reproducible via demo scripts.
+
+## 2026-02-27 - Architecture readability doc + Chinese comments on main chain
+- Added a detailed Chinese architecture document:
+  - `docs/PROJECT_ARCHITECTURE_CN.md`
+  - includes folder-by-folder and file-by-file purpose mapping for:
+    - root/configs/docs/scripts/src/tests
+    - main reading order for the OFEC->16QAM->AWGN->demod->iBDD chain
+- Added Chinese readability comments to the main no-CNN chain code without changing behavior:
+  - `src/ofec_research/eval/no_spr.py`
+  - `src/ofec_research/ofec/encoder.py`
+  - `src/ofec_research/ibdd/runner.py`
+  - `scripts/demo_no_spr_eval.py`
+- Updated README navigation:
+  - linked `docs/PROJECT_ARCHITECTURE_CN.md` in layout/run sections.
+
+Verification:
+- `python -m pytest -q` -> `83 passed, 1 warning`
+
+## 2026-02-27 - Mainline function-level reading map document
+- Added one-page code reading map document:
+  - `docs/MAINLINE_CODE_READING_MAP_CN.md`
+- Document scope:
+  - function-level call chain from `scripts/demo_no_spr_eval.py` to `ComponentCode.bdd_decode()`
+  - call graph (Mermaid), loop nesting, per-frame decode call count, data shapes, and breakpoint suggestions
+- Updated README navigation links:
+  - `docs/MAINLINE_CODE_READING_MAP_CN.md`

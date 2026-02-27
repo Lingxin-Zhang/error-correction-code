@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+"""
+No-SPR 基线评测主链路（研究版）：
+OFEC encode -> 16QAM -> AWGN -> hard decision -> HD-only iBDD。
+"""
+
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import csv
@@ -82,10 +87,13 @@ def _bits_to_16qam_symbols(bits: NDArray[np.uint8]) -> NDArray[np.complex64]:
         raise ValueError("bits must be 1-D")
     if bits.size % 4 != 0:
         raise ValueError(f"bits length must be divisible by 4 for 16QAM, got {bits.size}")
+    # 4bit 一组映射一个 16QAM 符号：前两位走 I 路，后两位走 Q 路。
     b = bits.reshape(-1, 4).astype(np.uint8)
 
+    # 采用 Gray 映射：00->-3, 01->-1, 11->+1, 10->+3
     i = _pair_to_level(b[:, 0], b[:, 1])
     q = _pair_to_level(b[:, 2], b[:, 3])
+    # 除以 sqrt(10) 做平均符号能量归一化（Es≈1）
     symbols = (i + 1j * q) / np.sqrt(10.0)
     return symbols.astype(np.complex64)
 
@@ -105,6 +113,7 @@ def _pair_to_level(msb: NDArray[np.uint8], lsb: NDArray[np.uint8]) -> NDArray[np
 
 def _add_awgn(symbols: NDArray[np.complex64], snr_db: float, rng: np.random.Generator) -> NDArray[np.complex64]:
     snr_linear = 10.0 ** (snr_db / 10.0)
+    # 复高斯噪声：每个实/虚分量方差为 1/(2*SNR)
     noise_sigma = np.sqrt(1.0 / (2.0 * snr_linear))
     noise_re = rng.normal(0.0, noise_sigma, size=symbols.shape)
     noise_im = rng.normal(0.0, noise_sigma, size=symbols.shape)
@@ -113,6 +122,7 @@ def _add_awgn(symbols: NDArray[np.complex64], snr_db: float, rng: np.random.Gene
 
 
 def _hard_demod_16qam(symbols: NDArray[np.complex64]) -> NDArray[np.uint8]:
+    # 先反归一化回到 {-3,-1,+1,+3} 附近，再按阈值硬判决。
     x = symbols.real * np.sqrt(10.0)
     y = symbols.imag * np.sqrt(10.0)
     i0, i1 = _level_to_pair(x)
@@ -176,6 +186,7 @@ def run_no_spr_sweep(
     points: list[EvalPointResult] = []
     timestamp = datetime.now(timezone.utc).isoformat()
 
+    # 逐 SNR 点统计 BER/FER。
     for snr_idx, snr_db in enumerate(eval_config.snr_db_list):
         total_bits = 0
         pre_errors = 0
@@ -184,21 +195,26 @@ def run_no_spr_sweep(
 
         frame_count = 0
         stop_reason = "max_frames_reached"
+        # 每个 SNR 点做多帧仿真并累计统计。
         for frame_idx in range(max_frames):
             frame_rng = np.random.default_rng(_frame_seed(eval_config.seed, snr_idx, frame_idx))
+            # 1) 生成信息比特并做 OFEC 编码（研究版先用 BxN 平面参与调制）
             info = frame_rng.integers(
                 0, 2, size=(ofec_config.B, ofec_config.N), dtype=np.uint8
             )
             encoded = encoder.encode(info)
 
+            # 2) 16QAM 调制 -> 3) AWGN -> 4) 硬判决解调
             tx_bits = encoded.info_bits_matrix.reshape(-1)
             tx_symbols = _bits_to_16qam_symbols(tx_bits)
             rx_symbols = _add_awgn(tx_symbols, snr_db=snr_db, rng=frame_rng)
             rx_bits = _hard_demod_16qam(rx_symbols).reshape(ofec_config.B, ofec_config.N)
 
+            # pre-FEC BER: 解调后直接和原始信息比特比
             pre_bit_errors = int(np.sum(rx_bits != info))
             pre_errors += pre_bit_errors
 
+            # 5) HD-only iBDD
             ibdd_result = runner.run(
                 encoded_block=encoded,
                 config=IBDDConfig(
@@ -211,6 +227,7 @@ def run_no_spr_sweep(
                 initial_hard_bits=rx_bits,
             )
 
+            # post-FEC BER: iBDD 输出和原始信息比特比
             post_bit_errors = int(np.sum(ibdd_result.hard_bits_after != info))
             post_errors += post_bit_errors
             frame_errors += int(post_bit_errors > 0)

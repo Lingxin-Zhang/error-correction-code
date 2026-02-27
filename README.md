@@ -119,6 +119,10 @@
 - `scripts/`: helper scripts
 - `docs/`: design/spec notes
 - `artifacts/`: generated outputs
+- Chinese architecture guide (folder-by-folder, file-by-file):
+  - `docs/PROJECT_ARCHITECTURE_CN.md`
+- Mainline function-level reading map (from demo entry to `bdd_decode`):
+  - `docs/MAINLINE_CODE_READING_MAP_CN.md`
 
 ## Run
 1. Install deps (after activating a new conda env): `pip install -e .[dev]`
@@ -137,6 +141,8 @@
 14. Report aggregation demo: `$env:PYTHONPATH='src'; python scripts/demo_report.py`
 15. One-click freeze bundle demo: `$env:PYTHONPATH='src'; python scripts/demo_freeze_pipeline.py --config configs/freeze_oif_mainline.yaml --quick`
 16. Chinese README: `README_CN.md`
+16.1 Chinese architecture document: `docs/PROJECT_ARCHITECTURE_CN.md`
+16.2 Mainline function-level map: `docs/MAINLINE_CODE_READING_MAP_CN.md`
 17. iBDD success/failure visualization demo:
     - `$env:PYTHONPATH='src'; python scripts/demo_ibdd_visualize.py --output-dir artifacts/ibdd_visualization --seed 42 --flip-count 8`
 18. Batch failed-sample mining (iBDD residuals only):
