@@ -1,9 +1,0 @@
-{
-  "task": "ofec_encode_only",
-  "decoder_type": "ibdd_hd_only",
-  "iter_num": 5,
-  "snr_db": 8.0,
-  "esn0_db": 2.948500216800939,
-  "seed": 42,
-  "timestamp": "2026-02-24T16:01:21.067099+00:00"
-}

@@ -1,7 +1,0 @@
-{
-  "timestamp": "2026-02-26T14:28:45.472062+00:00",
-  "input_dir": "artifacts\\failed_mining_smoke",
-  "output_dir": "artifacts\\failed_mining_smoke_viz",
-  "total_samples": 1,
-  "index_csv_path": "artifacts\\failed_mining_smoke_viz\\visualization_index.csv"
-}

@@ -1,0 +1,22 @@
+# Python cache/build
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editable install metadata
+src/*.egg-info/
+*.egg-info/
+
+# Local editor settings
+.vscode/
+
+# Runtime/generated outputs
+artifacts/
+
+# OS files
+.DS_Store
+Thumbs.db

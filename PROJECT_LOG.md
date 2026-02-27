@@ -932,3 +932,16 @@ Verification:
 - `python -m pytest tests/test_failed_mining_batch.py tests/test_mining_batch_visualize.py tests/test_demo_failed_mining_and_visualize_smoke.py -q` -> `3 passed`
 - `python -m pytest tests/test_mining_pipeline.py tests/test_cnn_data.py -q` -> `9 passed`
 - `python -m pytest -q` -> `83 passed, 1 warning`
+
+## 2026-02-26 - Repository slimming and tracking cleanup
+- Added `.gitignore` to stop tracking generated/runtime files:
+  - `artifacts/`
+  - `__pycache__/`, `*.pyc`
+  - `*.egg-info/`
+  - `.vscode/`
+- Removed generated files from Git index (kept local files on disk):
+  - runtime artifacts under `artifacts/`
+  - python caches and compiled files
+  - editable install metadata under `src/ofec_research.egg-info/`
+  - local editor file `.vscode/settings.json`
+- Goal: keep repository history focused on source/config/docs/tests only; generated outputs remain reproducible via demo scripts.

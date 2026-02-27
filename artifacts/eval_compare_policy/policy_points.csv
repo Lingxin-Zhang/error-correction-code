@@ -1,7 +1,0 @@
-task,decoder_type,iter_num,policy,threshold,snr_db,esn0_db,seed,timestamp,total_bits,frame_count,pre_errors,post_errors_ibdd,post_errors_ibdd_cnn,pre_fec_ber,post_fec_ber_ibdd,post_fec_ber_ibdd_cnn,gain_abs,stop_reason
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.5,6.0,0.9485002168009391,42,2026-02-26T11:43:58.170123+00:00,8192,4,1184,1257,6935,0.14453125,0.1534423828125,0.8465576171875,-0.693115234375,max_frames_reached
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.7,6.0,0.9485002168009391,42,2026-02-26T11:43:58.170123+00:00,8192,4,1184,1257,1257,0.14453125,0.1534423828125,0.1534423828125,0.0,max_frames_reached
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.5,8.0,2.948500216800939,42,2026-02-26T11:43:58.170123+00:00,8192,4,811,779,7413,0.0989990234375,0.0950927734375,0.9049072265625,-0.809814453125,max_frames_reached
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.7,8.0,2.948500216800939,42,2026-02-26T11:43:58.170123+00:00,8192,4,811,779,779,0.0989990234375,0.0950927734375,0.0950927734375,0.0,max_frames_reached
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.5,10.0,4.948500216800939,42,2026-02-26T11:43:58.170123+00:00,8192,4,541,450,7742,0.0660400390625,0.054931640625,0.945068359375,-0.89013671875,max_frames_reached
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.7,10.0,4.948500216800939,42,2026-02-26T11:43:58.170123+00:00,8192,4,541,450,450,0.0660400390625,0.054931640625,0.054931640625,0.0,max_frames_reached

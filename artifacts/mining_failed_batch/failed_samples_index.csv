@@ -1,5 +1,0 @@
-sample_id,snr_db,esn0_db,frame_idx,pre_error_bits,post_error_bits,executed_iters,stopped_early,stop_reason,npz_path
-snr4.00_f00000_42,4.0,-1.051499783199061,0,376,303,5,False,,artifacts\mining_failed_batch\sample_snr4.00_f00000_42.npz
-snr4.00_f00001_10015,4.0,-1.051499783199061,1,406,343,5,False,,artifacts\mining_failed_batch\sample_snr4.00_f00001_10015.npz
-snr6.00_f00000_1000045,6.0,0.9485002168009391,0,297,211,5,False,,artifacts\mining_failed_batch\sample_snr6.00_f00000_1000045.npz
-snr6.00_f00001_1010018,6.0,0.9485002168009391,1,297,210,5,False,,artifacts\mining_failed_batch\sample_snr6.00_f00001_1010018.npz

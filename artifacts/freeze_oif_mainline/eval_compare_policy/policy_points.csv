@@ -1,3 +1,0 @@
-task,decoder_type,iter_num,policy,threshold,snr_db,esn0_db,seed,timestamp,total_bits,frame_count,pre_errors,post_errors_ibdd,post_errors_ibdd_cnn,pre_fec_ber,post_fec_ber_ibdd,post_fec_ber_ibdd_cnn,gain_abs,stop_reason
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.5,6.0,0.9485002168009391,42,2026-02-26T14:28:47.301927+00:00,2048,1,297,247,1801,0.14501953125,0.12060546875,0.87939453125,-0.7587890625,max_frames_reached
-eval_compare_policy,ibdd_hd_only,5,flip_confident,0.5,8.0,2.948500216800939,42,2026-02-26T14:28:47.301927+00:00,2048,1,212,114,1934,0.103515625,0.0556640625,0.9443359375,-0.888671875,max_frames_reached

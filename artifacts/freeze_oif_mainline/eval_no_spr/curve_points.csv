@@ -1,3 +1,0 @@
-task,decoder_type,iter_num,snr_db,esn0_db,seed,timestamp,backend_requested,backend_active,total_bits,pre_errors,post_errors,pre_fec_ber,post_fec_ber,frame_count,frame_errors,frame_error_rate,stop_reason
-eval_no_spr_baseline,ibdd_hd_only,5,6.0,0.9485002168009391,42,2026-02-26T14:28:46.726951+00:00,real_ebch,real_ebch,2048,297,247,0.14501953125,0.12060546875,1,1,1.0,max_frames_reached
-eval_no_spr_baseline,ibdd_hd_only,5,8.0,2.948500216800939,42,2026-02-26T14:28:46.726951+00:00,real_ebch,real_ebch,2048,212,114,0.103515625,0.0556640625,1,1,1.0,max_frames_reached
